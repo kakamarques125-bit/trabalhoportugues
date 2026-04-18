@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>2ª Geração Modernista</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: white;
+    min-height: 100vh;
+    overflow-x: hidden;
+
+    background: linear-gradient(135deg,#1a1a2e,#16213e,#0f3460);
+    background-size: 300% 300%;
+    animation: bg 12s ease infinite;
+}
+
+@keyframes bg {
+    0% {background-position:0% 50%;}
+    50% {background-position:100% 50%;}
+    100% {background-position:0% 50%;}
+}
+
+/* FUNDO DECORATIVO */
+.circle {
+    position: fixed;
+    border-radius: 50%;
+    opacity: 0.15;
+    z-index: -1;
+    animation: float 8s infinite ease-in-out;
+}
+
+.c1 {width:200px;height:200px;background:#ff4d6d;top:10%;left:5%;}
+.c2 {width:150px;height:150px;background:#4db8ff;bottom:10%;right:10%;}
+.c3 {width:120px;height:120px;background:#4dff88;top:60%;left:70%;}
+
+@keyframes float {
+    0%,100% {transform: translateY(0);}
+    50% {transform: translateY(-25px);}
+}
+
+/* HEADER */
+header {
+    text-align: center;
+    padding: 25px;
+    background: rgba(0,0,0,0.3);
+    backdrop-filter: blur(10px);
+}
+
+/* SEÇÕES */
+section {
+    display: none;
+    padding: 20px;
+}
+
+#menu {display:block;}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+}
+
+.card {
+    background: rgba(255,255,255,0.08);
+    padding: 20px;
+    margin: 15px 0;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+}
+
+/* BOTÕES */
+button {
+    width: 100%;
+    padding: 14px;
+    margin: 8px 0;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    cursor: pointer;
+    background: linear-gradient(90deg,#ff4d6d,#4db8ff);
+    color: black;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+button:hover {
+    transform: scale(1.03);
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+/* INPUT */
+input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+}
+
+/* QUIZ */
+.certo {background:#22c55e !important;}
+.errado {background:#ef4444 !important;}
+
+/* EXPLICAÇÃO */
+.explicacao {
+    margin-top: 10px;
+    padding: 10px;
+    border-left: 3px solid white;
+    background: rgba(255,255,255,0.05);
+}
+
+/* LOADING */
+#loading {
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    flex-direction:column;
+    background:black;
+}
+</style>
+</head>
+
+<body>
+
+<div class="circle c1"></div>
+<div class="circle c2"></div>
+<div class="circle c3"></div>
+
+<section id="loading">
+<div class="card" style="text-align:center;">
+<h1>📚 2ª Geração Modernista</h1>
+<p>Carregando experiência interativa...</p>
+<p style="opacity:0.7;">Trabalho de Kauã Marques</p>
+</div>
+</section>
+
+<header>
+<h1>2ª Geração Modernista</h1>
+<p>Literatura brasileira (1930–1945)</p>
+</header>
+
+<section id="menu">
+<div class="container">
+
+<div class="card">
+<p>
+A segunda geração modernista representa o amadurecimento da literatura brasileira.
+Os autores passam a retratar a realidade social do Brasil com profundidade,
+criticando desigualdades e refletindo sobre a existência humana.
+</p>
+</div>
+
+<div class="card">
+<input id="nome" placeholder="Digite seu nome">
+</div>
+
+<button onclick="entrar()">🚀 Começar</button>
+
+</div>
+</section>
+
+<section id="principal">
+<div class="container">
+
+<div class="card">
+<h2>Bem-vindo, <span id="nomeUser"></span></h2>
+</div>
+
+<button onclick="mostrar('teoria')">📖 Conteúdo completo</button>
+<button onclick="iniciarQuiz()">🧠 Quiz interativo</button>
+
+</div>
+</section>
+
+<section id="teoria">
+<div class="container">
+
+<div class="card">
+<h2>📜 Contexto histórico</h2>
+<p>
+A 2ª geração modernista surge entre 1930 e 1945, em meio ao governo de Getúlio Vargas
+e a crises mundiais. A literatura passa a refletir mais profundamente a realidade social
+e humana do Brasil.
+</p>
+</div>
+
+<div class="card">
+<h2>✨ Características</h2>
+<p><b>Crítica social:</b> desigualdade e problemas do Brasil.</p>
+<p><b>Reflexão existencial:</b> sentido da vida e sofrimento humano.</p>
+<p><b>Linguagem simples:</b> clara e direta.</p>
+<p><b>Regionalismo:</b> Brasil real, especialmente o Nordeste.</p>
+</div>
+
+<button onclick="mostrar('principal')">⬅ Voltar</button>
+
+</div>
+</section>
+
+<section id="quiz">
+<div class="container">
+
+<h2 id="pergunta"></h2>
+<div id="respostas"></div>
+<div id="feedback" class="explicacao"></div>
+<p id="pontos"></p>
+
+</div>
+</section>
+
+<section id="final">
+<div class="container">
+
+<div class="card">
+<h1>🎉 Parabéns <span id="finalNome"></span></h1>
+<h2 id="pontuacaoFinal"></h2>
+
+<button onclick="reiniciar()">🔄 Jogar novamente</button>
+<button onclick="mostrar('principal')">🏠 Menu</button>
+</div>
+
+</div>
+</section>
+
+<script>
+setTimeout(()=>{
+document.getElementById("loading").style.display="none";
+document.getElementById("menu").style.display="block";
+},2000);
+
+let nome="";
+function entrar(){
+nome=document.getElementById("nome").value;
+document.getElementById("nomeUser").innerText=nome;
+mostrar("principal");
+}
+
+function mostrar(id){
+document.querySelectorAll("section").forEach(s=>s.style.display="none");
+document.getElementById(id).style.display="block";
+}
+
+/* QUIZ 10 PERGUNTAS */
+let perguntas=[
+{pergunta:"Quem escreveu 'No meio do caminho'?",respostas:["Cecília Meireles","Carlos Drummond de Andrade","Murilo Mendes"],correta:1,exp:"Drummond usa esse poema para refletir sobre obstáculos da vida."},
+
+{pergunta:"Período da 2ª geração modernista?",respostas:["1922-1930","1930-1945","1950-1970"],correta:1,exp:"Ocorre entre 1930 e 1945."},
+
+{pergunta:"Principal característica?",respostas:["Crítica social","Romantismo","Barroco"],correta:0,exp:"Foco em problemas sociais."},
+
+{pergunta:"Cecília Meireles é conhecida por:",respostas:["Poesia sensível","Ficção científica","Política"],correta:0,exp:"Poesia delicada e reflexiva."},
+
+{pergunta:"Drummond trabalha:",respostas:["Cotidiano","Mitologia","Guerra"],correta:0,exp:"Cotidiano e existência humana."},
+
+{pergunta:"Linguagem dessa geração:",respostas:["Simples","Rebuscada","Confusa"],correta:0,exp:"Clara e acessível."},
+
+{pergunta:"Regionalismo mostra:",respostas:["Brasil real","Ficção","Futuro"],correta:0,exp:"Mostra o Brasil real."},
+
+{pergunta:"Murilo Mendes mistura:",respostas:["Surrealismo e religião","Ciência","Humor"],correta:0,exp:"Mistura imaginação e fé."},
+
+{pergunta:"Jorge de Lima trata:",respostas:["Temas sociais","Comédia","Tecnologia"],correta:0,exp:"Temas humanos e sociais."},
+
+{pergunta:"Essa geração valoriza:",respostas:["Crítica","Estética vazia","Nada"],correta:0,exp:"Crítica social e reflexão."}
+];
+
+let atual=0,pontos=0;
+
+function iniciarQuiz(){
+atual=0;pontos=0;
+mostrar("quiz");
+mostrarPergunta();
+}
+
+function mostrarPergunta(){
+let p=perguntas[atual];
+
+document.getElementById("pergunta").innerText=p.pergunta;
+
+let html="";
+p.respostas.forEach((r,i)=>{
+html+=`<button onclick="responder(${i},this)">${r}</button>`;
+});
+
+document.getElementById("respostas").innerHTML=html;
+document.getElementById("feedback").innerText="";
+}
+
+function responder(i,btn){
+let p=perguntas[atual];
+
+if(i===p.correta){
+pontos++;
+btn.classList.add("certo");
+document.getElementById("feedback").innerHTML="✔ Correto!<br>"+p.exp;
+}else{
+btn.classList.add("errado");
+document.getElementById("feedback").innerHTML="❌ Errado!<br><b>Resposta certa:</b><br>"+p.exp;
+}
+
+document.getElementById("pontos").innerText="Pontos: "+pontos;
+
+setTimeout(()=>{
+atual++;
+if(atual<perguntas.length){
+mostrarPergunta();
+}else{
+mostrar("final");
+document.getElementById("finalNome").innerText=nome;
+
+let porcentagem = Math.round((pontos/perguntas.length)*100);
+
+let medalha="";
+if(porcentagem===100) medalha="🥇 Ouro";
+else if(porcentagem>=70) medalha="🥈 Prata";
+else if(porcentagem>=50) medalha="🥉 Bronze";
+else medalha="📚 Estude mais";
+
+document.getElementById("pontuacaoFinal").innerHTML =
+`${pontos}/${perguntas.length} (${porcentagem}%)<br>${medalha}`;
+}
+},1800);
+}
+
+function reiniciar(){
+mostrar("principal");
+}
+</script>
+
+</body>
+</html>
